@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Items App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css"/>
+</head>
+<body>
+    <header>
+        <h1>Items App</h1>
+        <input type="text" id="searchInput" placeholder="Buscar itens...">
+        <button id="openAddItemModal">Adicionar Item</button>
+    </header>
+
+    <main>
+        <div id="loader" class="hidden">Carregando...</div>
+        <div id="no-items-message" class="hidden">Nenhum item encontrado.</div>
+        <div id="items-grid"></div>
+    </main>
+
+    <!-- Modais (Adicionar/Detalhes) -->
+    <div id="addItemModal" class="modal-backdrop hidden">
+        <div class="modal">
+            <h2>Adicionar Item</h2>
+            <form id="addItemForm">
+                <input type="text" name="name" placeholder="Nome" required>
+                <textarea name="description" placeholder="Descrição"></textarea>
+                <input type="file" id="photo" name="photo">
+                <img id="imagePreview" class="hidden" alt="Prévia">
+                <button type="submit">Salvar</button>
+            </form>
+            <button class="close-modal-btn">Fechar</button>
+        </div>
+    </div>
+
+    <div id="itemDetailModal" class="modal-backdrop hidden">
+        <div class="modal">
+            <h2 id="detail-name"></h2>
+            <img id="detail-photo" alt="Foto do item" style="width:100%; max-height:300px; object-fit:contain;">
+            <p id="detail-description"></p>
+            <p id="detail-status"></p>
+            <p id="detail-date"></p>
+            <button id="mark-found-btn">Marcar como ENCONTRADO</button>
+            <button class="close-modal-btn">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Botão Mapa -->
+    <button id="openMapBtn" title="Abrir mapa" style="position:fixed; bottom:20px; right:20px; z-index:1000; background:#34d399; border:none; border-radius:50%; width:50px; height:50px; cursor:pointer;">🗺️</button>
+
+    <!-- Popup do Mapa -->
+    <div id="mapPopup" class="hidden" style="position:fixed; bottom:80px; right:20px; width:400px; height:400px; z-index:999; border:2px solid #ccc; border-radius:10px; overflow:hidden;">
+        <div id="map" style="width:100%; height:100%;"></div>
+        <button id="closeMapBtn" style="position:absolute; top:5px; right:5px; z-index:1001;">❌</button>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast-notification" class="hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    <script src="app.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>
